@@ -25,8 +25,8 @@
   "license": "UNLICENSED",
   "homepage": "https://kevinyank.com/",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6",
-    "@11ty/eleventy-plugin-rss": "^3.0.0",
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@chromatic-com/playwright": "^1.1.0",
     "@netlify/functions": "^6.0.0",
     "@playwright/test": "^1.63.0",
