@@ -5,14 +5,9 @@
 
 version: 2
 
-multi-ecosystem-groups:
-  main:
-    schedule:
-      interval: "daily"
-      time: "09:00"
-      timezone: "Australia/Melbourne"
-    open-pull-requests-limit: 2
-
+# Keep ecosystems separate. Multi-ecosystem security rebases can finish
+# without updating the PR when the updater receives no security groups.
+# https://github.com/sentience/kevinyank.com/actions/runs/51455426570
 updates:
   - package-ecosystem: "npm"
     directory: "/"
@@ -22,9 +17,7 @@ updates:
       timezone: "Australia/Melbourne"
     cooldown:
       default-days: 1
-    multi-ecosystem-group: "main"
-    patterns:
-      - "*"
+    open-pull-requests-limit: 2
     groups:
       main:
         patterns:
@@ -50,6 +43,8 @@ updates:
       timezone: "Australia/Melbourne"
     cooldown:
       default-days: 1
-    multi-ecosystem-group: "main"
-    patterns:
-      - "*"
+    open-pull-requests-limit: 1
+    groups:
+      github-actions:
+        patterns:
+          - "*"
