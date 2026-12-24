@@ -13,9 +13,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check Devbox matches .nvmrc
+        run: |
+          version=$(cat .nvmrc)
+          jq -e --arg pkg "nodejs@$version" '.packages | index($pkg) != null' devbox.json
+          jq -e --arg pkg "nodejs@$version" --arg version "$version" '.packages[$pkg].version == $version' devbox.lock
+
       - uses: actions/setup-node@v7
         with:
-          node-version: 22.22.0
+          node-version-file: .nvmrc
           cache: npm
 
       - run: npm ci
